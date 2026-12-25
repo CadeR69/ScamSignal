@@ -19,6 +19,7 @@ const findingTemplate = document.querySelector("#finding-template")
 let scamsignal
 
 async function start() {
+    button.disabled = true
     try {
         const pyodide = await loadPyodide()
         const answer = await fetch("scamsignal.py")
@@ -29,7 +30,8 @@ async function start() {
         statusLine.textContent = "Ready. Paste a message."
     } catch (error) {
         console.error(error)
-        statusLine.textContent = "This page couldn't get ready. Try reloading it."
+        text.disabled = true
+        statusLine.textContent = "This page couldn't get ready. Try reloading it, or use the terminal version: see the README below."
     }
 }
 

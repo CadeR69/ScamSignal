@@ -80,6 +80,13 @@ button:disabled {
   cursor: progress;
 }
 
+/* The box is only off when the page couldn't load. */
+textarea:disabled,
+textarea:disabled + button {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 :focus-visible {
   outline: 3px solid var(--action);
   outline-offset: 2px;
@@ -88,6 +95,11 @@ button:disabled {
 #status,
 footer {
   color: var(--quiet);
+}
+
+textarea:disabled ~ #status {
+  color: var(--high);
+  font-weight: 600;
 }
 
 #results {
