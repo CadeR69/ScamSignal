@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'none';
+        script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/;
+        connect-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/;
+        style-src 'self';
+        img-src data:;
+        base-uri 'none';
+        form-action 'none'
+      "
+    />
+    <title>ScamSignal: check a text for scam signs</title>
+    <meta
+      name="description"
+      content="Paste a text message to see its scam warning signs, why each one matters and how to check safely. It runs in your browser and never opens a link."
+    />
+    <meta property="og:title" content="ScamSignal" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cader69.github.io/ScamSignal/" />
+    <meta property="og:image" content="https://cader69.github.io/ScamSignal/preview.png" />
+    <meta property="og:image:alt" content="ScamSignal rates 'Act now! Send your PIN' as medium risk" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23b3261e' d='M4 4h24v18H14l-7 7v-7H4z'/%3E%3Cpath fill='%23fff' d='M14.5 7h3v8h-3zm0 9.5h3v3h-3z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"
+      integrity="sha384-0Tw0jFeRF+UzB1HbzjzDi5ZNMyMclQPHmYkEquv9V+lAj/rZBHxu1c35Uq28kDPo"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Scam<wbr />Signal</h1>
+      <p>
+        Paste a text message to see its warning signs and how to check them
+        safely. It's read right here in your browser. It isn't sent anywhere,
+        and no link gets opened.
+      </p>
+
+      <label for="message">The message</label>
+      <textarea id="message" rows="6"></textarea>
+      <button id="check-button" type="button" disabled>Check message</button>
+      <p id="status" role="status">Getting ready…</p>
+
+      <section id="results" aria-labelledby="risk" hidden>
+        <h2 id="risk" tabindex="-1">Risk assessment</h2>
+        <ul id="findings"></ul>
+        <p id="note"></p>
+      </section>
+
+      <template id="finding-template">
+        <li>
+          <h3 class="sign"></h3>
+          <p class="evidence"></p>
+          <p class="why"></p>
+          <p class="check"></p>
+        </li>
+      </template>
+
+      <noscript>
+        <p>
+          This page needs JavaScript. The terminal version works without it: see
+          the README on GitHub.
+        </p>
+      </noscript>
+    </main>
+    <footer>
+      <a href="https://github.com/CadeR69/ScamSignal">Code and README</a>
+    </footer>
+  </body>
+</html>

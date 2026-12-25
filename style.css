@@ -1,0 +1,154 @@
+:root {
+  color-scheme: light dark;
+  --paper: #ffffff;
+  --ink: #1b1f27;
+  --quiet: #566070;
+  --line: #8a94a3;
+  --action: #1f4fd8;
+  --on-action: #ffffff;
+  --high: #b3261e;
+  --medium: #8a5300;
+  --low: #1f4fd8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14171c;
+    --ink: #eceff4;
+    --quiet: #a8b1bf;
+    --line: #77818f;
+    --action: #9db8ff;
+    --on-action: #0f1a3a;
+    --high: #ffb4ab;
+    --medium: #ffc46b;
+    --low: #9db8ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 42rem;
+  padding: 2rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    1.0625rem/1.55 system-ui,
+    sans-serif;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
+label {
+  display: block;
+  margin: 1.5rem 0 0.5rem;
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem 1rem 1rem 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--action);
+  color: var(--on-action);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+
+#status,
+footer {
+  color: var(--quiet);
+}
+
+#results {
+  --level: var(--quiet);
+  margin-top: 1.5rem;
+  border-top: 4px solid var(--level);
+}
+
+#results[data-risk="High risk"] {
+  --level: var(--high);
+}
+
+#results[data-risk="Medium risk"] {
+  --level: var(--medium);
+}
+
+#results[data-risk="Low risk"] {
+  --level: var(--low);
+}
+
+#risk {
+  color: var(--level);
+  font-size: 1.75rem;
+}
+
+#findings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#findings li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#findings h3,
+#findings p {
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.evidence::before {
+  content: "Found: ";
+  font-weight: 600;
+}
+
+.why::before {
+  content: "Why it matters: ";
+  font-weight: 600;
+}
+
+.check::before {
+  content: "Check safely: ";
+  font-weight: 600;
+}
+
+#note {
+  font-weight: 600;
+}
+
+a {
+  color: var(--action);
+}
